@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Trabalho de Campo — Concepções e Práticas de Saúde entre Distintas Pessoas</title>
 <meta name="description" content="Trabalho de campo da disciplina Psicologia Médica, Saúde e Sociedade: visualização das concepções e práticas de saúde entre distintas pessoas." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #f7faf8;
@@ -23,7 +26,7 @@
   html { scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--ink);
   }
@@ -68,7 +71,7 @@
   }
   .academic-hero h1 .prefix {
     display: block; margin-bottom: .16em;
-    color: var(--muted); font-family: Inter, "Segoe UI", sans-serif;
+    color: var(--muted); font-family: "Source Sans 3", "Segoe UI", sans-serif;
     font-size: .36em; line-height: 1; letter-spacing: .02em; font-weight: 700;
   }
   .hero-bottom {
@@ -123,12 +126,12 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--type-color) 16%, transparent);
   }
   .type-head .num {
-    color: var(--type-color); font-weight: 900; font-size: clamp(.76rem, 1.15vw, .94rem);
+    color: var(--type-color); font-weight: 900; font-size: clamp(.88rem, 1.25vw, 1.05rem);
     line-height: 1.05;
   }
   .type-head .desc {
     grid-column: 1 / -1; color: #35453e;
-    font-size: clamp(.76rem, 1vw, .94rem); line-height: 1.3; font-weight: 650;
+    font-size: clamp(.82rem, 1.06vw, 1rem); line-height: 1.32; font-weight: 650;
     overflow-wrap: anywhere;
   }
 
@@ -155,9 +158,21 @@
     stroke-linejoin: round;
     filter: drop-shadow(0 2px 1px rgba(17,45,30,.10));
   }
-  .branch-label { font-weight: 900; font-size: 22px; stroke-width: 10px; letter-spacing: .045em; }
-  .branch-sub { font-size: 14px; font-weight: 750; fill: var(--muted); stroke-width: 8px; }
-  .char-title { font-weight: 850; font-size: 25px; stroke-width: 15px; }
+  .branch-label {
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-weight: 700; font-size: 25px; stroke-width: 11px;
+    letter-spacing: .09em;
+  }
+  .branch-sub {
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-size: 16px; font-weight: 600; fill: var(--muted); stroke-width: 9px;
+    letter-spacing: .01em;
+  }
+  .char-title {
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-weight: 700; font-size: 33px; stroke-width: 17px;
+    letter-spacing: -.012em;
+  }
 
   footer {
     text-align: center; color: var(--muted); font-size: .88rem;
@@ -178,9 +193,9 @@
     .types-row { gap: 3px; }
     .type-head { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 5px; text-align: center; }
     .type-head .dot { width: 9px; height: 9px; margin-top: 0; }
-    .type-head .desc { font-size: clamp(.54rem, 1.9vw, .7rem); line-height: 1.12; font-weight: 650; }
-    .branch-label { font-size: 20px; }
-    .char-title { font-size: 22px; }
+    .type-head .desc { font-size: clamp(.59rem, 2.1vw, .76rem); line-height: 1.15; font-weight: 650; }
+    .branch-label { font-size: 22px; }
+    .char-title { font-size: 26px; }
   }
 </style>
 </head>
@@ -277,7 +292,8 @@ document.getElementById("typesRow").innerHTML = types.map(t =>
 ).join("");
 
 // =================== SVG SETUP ===================
-const VB_W = 1000, VB_H = 1000;
+let VB_W = 1000;
+const VB_H = 1000;
 const svg = document.getElementById("flow");
 svg.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
 const ns = "http://www.w3.org/2000/svg";
@@ -287,8 +303,8 @@ function el(tag, attrs) {
   return e;
 }
 
-const marginX = 70;
-const colX = types.map((_, i) => marginX + (VB_W - 2*marginX) * i / (types.length - 1));
+let marginX = 70;
+let colX = [];
 
 // camadas
 const linkLayer = el("g", {}); svg.appendChild(linkLayer);
@@ -324,7 +340,25 @@ function targetXForChar(char) {
   });
   return { tx, centers, order, groups };
 }
-const charTargets = characteristics.map(targetXForChar);
+let charTargets = [];
+
+// Ajusta o viewBox à proporção real do palco. Isso mantém a mesma escala nos
+// eixos horizontal e vertical e impede que textos e formas fiquem achatados.
+function updateSvgGeometry() {
+  const bounds = svg.getBoundingClientRect();
+  const aspect = bounds.width > 0 && bounds.height > 0
+    ? bounds.width / bounds.height
+    : 1;
+
+  VB_W = VB_H * aspect;
+  svg.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
+
+  marginX = Math.max(54, VB_W * 0.07);
+  colX = types.map((_, i) =>
+    marginX + (VB_W - 2 * marginX) * i / (types.length - 1)
+  );
+  charTargets = characteristics.map(targetXForChar);
+}
 
 // =================== RENDER POR SCROLL ===================
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
@@ -447,9 +481,22 @@ function setHeights() {
 }
 
 setHeights();
+updateSvgGeometry();
 render();
 window.addEventListener("scroll", render, { passive: true });
-window.addEventListener("resize", () => { setHeights(); render(); });
+window.addEventListener("resize", () => {
+  setHeights();
+  updateSvgGeometry();
+  render();
+});
+
+if (document.fonts?.ready) {
+  document.fonts.ready.then(() => {
+    setHeights();
+    updateSvgGeometry();
+    render();
+  });
+}
 </script>
 </body>
 </html>
