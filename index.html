@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trabalho de Campo — Concepções e Práticas de Saúde entre Distintas Pessoas</title>
+<meta name="description" content="Trabalho de campo da disciplina Psicologia Médica, Saúde e Sociedade: visualização das concepções e práticas de saúde entre distintas pessoas." />
+<style>
+  :root {
+    --bg: #f7faf8;
+    --paper: #ffffff;
+    --ink: #17241f;
+    --muted: #5d6b65;
+    --line: #dbe5df;
+    --institutional: #17633b;
+    --institutional-dark: #0f4228;
+    --sim: #18794e;
+    --nao: #c23b55;
+    --parcial: #247ba0;
+    --types-head-height: 118px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* ---------- Abertura acadêmica ---------- */
+  .academic-hero {
+    min-height: 94vh;
+    display: grid;
+    align-content: center;
+    padding: clamp(34px, 6vw, 76px) clamp(20px, 6vw, 88px);
+    background:
+      radial-gradient(circle at 12% 12%, rgba(23,99,59,.08), transparent 30%),
+      linear-gradient(180deg, #fff 0%, #f7faf8 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .academic-inner { width: min(1120px, 100%); margin: 0 auto; }
+  .institution-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
+  }
+  .institution-logo {
+    margin: 0; display: flex; align-items: center; justify-content: center;
+    min-width: 0;
+  }
+  .institution-logo.unifesp { flex: 1 1 68%; justify-content: flex-start; }
+  .institution-logo.epm { flex: 0 1 150px; justify-content: flex-end; }
+  .institution-logo img { display: block; max-width: 100%; object-fit: contain; }
+  .institution-logo.unifesp img { width: min(440px, 100%); max-height: 142px; }
+  .institution-logo.epm img { width: 118px; max-height: 142px; }
+  .discipline {
+    margin: clamp(30px, 5vw, 54px) 0 14px;
+    color: var(--institutional);
+    font-size: clamp(.8rem, 1.25vw, 1rem);
+    font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+  }
+  .academic-hero h1 {
+    max-width: 1020px; margin: 0;
+    color: var(--institutional-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.25rem, 5.5vw, 5.15rem);
+    line-height: 1.02; letter-spacing: -.045em; font-weight: 700;
+  }
+  .academic-hero h1 .prefix {
+    display: block; margin-bottom: .16em;
+    color: var(--muted); font-family: Inter, "Segoe UI", sans-serif;
+    font-size: .36em; line-height: 1; letter-spacing: .02em; font-weight: 700;
+  }
+  .hero-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 30px; margin-top: clamp(32px, 5vw, 58px);
+  }
+  .hero-bottom p {
+    max-width: 710px; margin: 0; color: var(--muted);
+    font-size: clamp(1rem, 1.65vw, 1.2rem); line-height: 1.65;
+  }
+  .scroll-cue {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px;
+    color: var(--institutional); font-size: .88rem; font-weight: 750;
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  .scroll-cue::before {
+    content: "↓"; display: grid; place-items: center; width: 34px; height: 34px;
+    border: 1px solid #a9c7b6; border-radius: 50%; background: #fff;
+  }
+  @keyframes bob { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(7px);} }
+
+  /* ---------- Cabeçalho fixo com os oito tipos ---------- */
+  .types-head {
+    position: sticky; top: 0; z-index: 6;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 30px rgba(24,57,40,.07);
+    padding: 12px clamp(8px, 2vw, 24px) 11px;
+  }
+  .types-kicker {
+    margin: 0 auto 9px; color: var(--institutional); text-align: center;
+    font-size: .67rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .types-row {
+    display: flex; gap: clamp(4px, 1vw, 13px); max-width: 1380px; margin: 0 auto;
+  }
+  .type-head {
+    position: relative; flex: 1 1 0; min-width: 0;
+    display: grid; grid-template-columns: auto 1fr; align-items: start;
+    gap: 5px 7px; padding: 7px 7px 8px;
+    text-align: left; border-radius: 8px; background: #fff;
+    box-shadow: inset 0 0 0 1px #e5ece8;
+  }
+  .type-head::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+    border-radius: 8px 8px 0 0; background: var(--type-color);
+  }
+  .type-head .dot {
+    width: 12px; height: 12px; margin-top: 2px; border-radius: 50%;
+    background: var(--type-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--type-color) 16%, transparent);
+  }
+  .type-head .num {
+    color: var(--type-color); font-weight: 900; font-size: clamp(.76rem, 1.15vw, .94rem);
+    line-height: 1.05;
+  }
+  .type-head .desc {
+    grid-column: 1 / -1; color: #35453e;
+    font-size: clamp(.76rem, 1vw, .94rem); line-height: 1.3; font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Palco fixo ---------- */
+  .stage-wrap { position: relative; background: var(--paper); }
+  .stage {
+    position: sticky; top: var(--types-head-height);
+    height: calc(100vh - var(--types-head-height));
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(23,99,59,.025) 1px, transparent 1px),
+      linear-gradient(rgba(23,99,59,.025) 1px, transparent 1px),
+      #fff;
+    background-size: 52px 52px;
+  }
+  svg { width: 100%; height: 100%; display: block; }
+
+  /* O contorno branco funciona como máscara e mantém os textos acima das linhas. */
+  .branch-label,
+  .branch-sub,
+  .char-title {
+    paint-order: stroke fill;
+    stroke: rgba(255,255,255,.98);
+    stroke-linejoin: round;
+    filter: drop-shadow(0 2px 1px rgba(17,45,30,.10));
+  }
+  .branch-label { font-weight: 900; font-size: 22px; stroke-width: 10px; letter-spacing: .045em; }
+  .branch-sub { font-size: 14px; font-weight: 750; fill: var(--muted); stroke-width: 8px; }
+  .char-title { font-weight: 850; font-size: 25px; stroke-width: 15px; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: .88rem;
+    padding: 56px 20px 64px; line-height: 1.7;
+    background: #f1f6f3; border-top: 1px solid var(--line);
+  }
+  footer strong { color: var(--institutional-dark); }
+
+  @media (max-width: 760px) {
+    .academic-hero { min-height: 88vh; padding-inline: 20px; }
+    .institution-row { gap: 18px; }
+    .institution-logo.unifesp img { max-height: 94px; }
+    .institution-logo.epm { flex-basis: 88px; }
+    .institution-logo.epm img { width: 74px; max-height: 94px; }
+    .hero-bottom { align-items: flex-start; flex-direction: column; }
+    .types-head { padding-inline: 5px; }
+    .types-kicker { font-size: .59rem; }
+    .types-row { gap: 3px; }
+    .type-head { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 5px; text-align: center; }
+    .type-head .dot { width: 9px; height: 9px; margin-top: 0; }
+    .type-head .desc { font-size: clamp(.54rem, 1.9vw, .7rem); line-height: 1.12; font-weight: 650; }
+    .branch-label { font-size: 20px; }
+    .char-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="academic-hero">
+  <div class="academic-inner">
+    <div class="institution-row" aria-label="Instituições responsáveis">
+      <figure class="institution-logo unifesp">
+        <img src="unifesp.png" alt="Universidade Federal de São Paulo — UNIFESP" />
+      </figure>
+      <figure class="institution-logo epm">
+        <img src="epm.png" alt="Escola Paulista de Medicina — EPM" />
+      </figure>
+    </div>
+
+    <p class="discipline">Psicologia Médica, Saúde e Sociedade</p>
+    <h1>
+      <span class="prefix">Trabalho de Campo</span>
+      Concepções e Práticas de Saúde entre Distintas Pessoas
+    </h1>
+
+    <div class="hero-bottom">
+      <p><strong>As multifaces da saúde.</strong> Oito tipos de pessoas percorrem o diagrama como trilhos coloridos. Cada concepção sobe com a rolagem e, ao chegar ao centro, revela como as respostas se distribuem entre <b style="color:var(--sim)">Sim</b>, <b style="color:var(--nao)">Não</b> e <b style="color:var(--parcial)">Parcial</b>.</p>
+      <div class="scroll-cue">explore o diagrama</div>
+    </div>
+  </div>
+</header>
+
+<div class="types-head" id="typesHead">
+  <p class="types-kicker">Os oito tipos acompanhados no diagrama</p>
+  <div class="types-row" id="typesRow"></div>
+</div>
+
+<div class="stage-wrap" id="stageWrap">
+  <div class="stage">
+    <svg id="flow" preserveAspectRatio="none" role="img" aria-label="Fluxo animado das respostas dos oito tipos às concepções de saúde"></svg>
+  </div>
+</div>
+
+<footer>
+  <strong>Psicologia Médica, Saúde e Sociedade</strong><br/>
+  Trabalho de Campo: Concepções e Práticas de Saúde entre Distintas Pessoas.<br/>
+  Escola Paulista de Medicina · Universidade Federal de São Paulo
+</footer>
+
+<script>
+// =================== DADOS ===================
+const types = [
+  { id: 1, name: "Mulher idosa, classe popular, branca",       color: "#d94f70" },
+  { id: 2, name: "Pessoa travesti ou transexual",              color: "#d87216" },
+  { id: 3, name: "Homem meia-idade, religião não cristã",      color: "#a47f00" },
+  { id: 4, name: "Mulher adolescente, pobre, negra",           color: "#268653" },
+  { id: 5, name: "Mulher classe média alta, meia-idade",       color: "#0a8f89" },
+  { id: 6, name: "Homem jovem, trabalhador braçal",            color: "#2878c7" },
+  { id: 7, name: "Médica, há 10 anos na área",                 color: "#7054c9" },
+  { id: 8, name: "Homem imigrante ou descendente",             color: "#c8449b" }
+];
+
+// s = sim, n = nao, p = parcial  (ordem = types 1..8)
+const characteristics = [
+  { label: "Considera-se saudável só se consegue trabalhar", emoji: "🧑‍🏭", theme: "#a94f37",
+    r: ["s","n","n","s","n","n","n","n"] },
+  { label: "Sua saúde depende da saúde de quem mora junto",  emoji: "🏠", theme: "#6846a5",
+    r: ["n","n","s","s","n","n","s","n"] },
+  { label: "Se cuida sozinha(o)",                            emoji: "🪞", theme: "#2d67b1",
+    r: ["p","n","s","n","s","s","s","s"] },
+  { label: "Tem um conceito pessoal sobre saúde",            emoji: "💭", theme: "#7a45a6",
+    r: ["s","s","s","s","s","s","s","s"] },
+  { label: "Confia na ciência",                              emoji: "🔬", theme: "#1670a2",
+    r: ["s","s","s","s","s","s","s","s"] },
+  { label: "Usa soluções além da alopatia",                  emoji: "🌿", theme: "#2f7d4e",
+    r: ["s","n","s","s","s","n","s","p"] },
+  { label: "Confia na espiritualidade",                      emoji: "🙏", theme: "#8b6a11",
+    r: ["n","n","s","s","s","s","s","n"] },
+  { label: "Valoriza a saúde mental",                        emoji: "🧠", theme: "#b83d78",
+    r: ["n","s","s","n","s","n","s","s"], note: {7:"faz terapia"} },
+  { label: "Valoriza a atividade física",                    emoji: "🏃", theme: "#24845b",
+    r: ["n","s","n","s","s","s","s","s"] },
+  { label: "Relaciona saúde com dinheiro",                   emoji: "💰", theme: "#7a6814",
+    r: ["n","n","n","s","n","s","n","n"] }
+];
+
+const branchColor = { s: "#18794e", n: "#c23b55", p: "#247ba0" };
+const branchLabel = { s: "SIM", n: "NÃO", p: "PARCIAL" };
+
+// =================== CABEÇALHO DE TIPOS (com descrição) ===================
+document.getElementById("typesRow").innerHTML = types.map(t =>
+  `<div class="type-head" title="${t.id}. ${t.name}" style="--type-color:${t.color}">
+     <span class="dot" aria-hidden="true"></span>
+     <span class="num">Tipo ${t.id}</span>
+     <span class="desc">${t.name}</span>
+   </div>`
+).join("");
+
+// =================== SVG SETUP ===================
+const VB_W = 1000, VB_H = 1000;
+const svg = document.getElementById("flow");
+svg.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
+const ns = "http://www.w3.org/2000/svg";
+function el(tag, attrs) {
+  const e = document.createElementNS(ns, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+const marginX = 70;
+const colX = types.map((_, i) => marginX + (VB_W - 2*marginX) * i / (types.length - 1));
+
+// camadas
+const linkLayer = el("g", {}); svg.appendChild(linkLayer);
+const labelLayer = el("g", {}); svg.appendChild(labelLayer);
+
+// um path por tipo
+const paths = types.map(t => {
+  const p = el("path", { fill: "none", stroke: t.color, "stroke-width": 7,
+    "stroke-linecap": "round", "stroke-opacity": 0.82 });
+  linkLayer.appendChild(p);
+  return p;
+});
+
+// =================== POSIÇÕES-ALVO POR CARACTERÍSTICA ===================
+function targetXForChar(char) {
+  const groups = {};
+  types.forEach((t, i) => (groups[char.r[i]] = groups[char.r[i]] || []).push(i));
+  const order = ["s", "p", "n"].filter(k => groups[k]);
+  const n = order.length;
+  const centers = {};
+  order.forEach((k, idx) => {
+    centers[k] = marginX + (VB_W - 2*marginX) * (n === 1 ? 0.5 : idx/(n-1));
+  });
+  // dentro de cada grupo, espaça levemente para as linhas não se sobreporem
+  const idxInGroup = {}; order.forEach(k => idxInGroup[k] = 0);
+  const tx = types.map((t, i) => {
+    const k = char.r[i];
+    const gsize = groups[k].length;
+    const pos = idxInGroup[k]++;
+    const spread = Math.min(70, 22 * (gsize - 1));
+    const off = gsize > 1 ? (pos/(gsize-1) - 0.5) * spread : 0;
+    return centers[k] + off;
+  });
+  return { tx, centers, order, groups };
+}
+const charTargets = characteristics.map(targetXForChar);
+
+// =================== RENDER POR SCROLL ===================
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function smooth(t){ t = clamp(t,0,1); return t*t*(3-2*t); }
+
+const N = characteristics.length;
+const stageWrap = document.getElementById("stageWrap");
+
+// cada característica tem um "centro" em termos de progresso de scroll.
+// agrupamento de uma característica = quão perto seu centro está do centro da tela.
+function render() {
+  const rect = stageWrap.getBoundingClientRect();
+  const stageH = stageWrap.offsetHeight;
+  const vh = window.innerHeight;
+  const scrollable = stageH - vh;
+  const progress = clamp(-rect.top / scrollable, 0, 1); // 0..1 ao longo do palco
+
+  // posição vertical (em unidades de viewBox) de cada característica:
+  // mapeamos progress -> deslocamento. Cada característica ocupa 1 "slot".
+  // quando a característica i está centralizada, p* = i/(N-1).
+  const pScaled = progress * (N - 1); // 0..N-1 => qual característica está no centro
+
+  // limpa labels
+  while (labelLayer.firstChild) labelLayer.removeChild(labelLayer.firstChild);
+
+  // Para desenhar o fluxo contínuo, cada característica vira um "nó de agrupamento"
+  // posicionado verticalmente conforme sua distância ao centro atual.
+  // yCenter da característica i:
+  const bandH = VB_H * 0.46; // distância vertical entre características consecutivas
+  const midY = VB_H * 0.5;
+  function charY(i){ return midY + (i - pScaled) * bandH; }
+
+  // agrupamento de cada característica: 1 quando está no centro, cai com a distância
+  function joinOf(i){
+    const dist = Math.abs(i - pScaled);
+    return smooth(1 - clamp(dist, 0, 1)); // some a 1 slot de distância
+  }
+
+  // Monta, para cada tipo, a lista de pontos (y, x) por onde a linha passa:
+  // topo -> para cada característica, x interpola entre coluna do tipo e alvo agrupado -> base
+  const topY = -40, baseY = VB_H + 40;
+
+  types.forEach((t, i) => {
+    const pts = [];
+    pts.push([colX[i], topY]);
+    for (let c = 0; c < N; c++) {
+      const j = joinOf(c);
+      const gx = lerp(colX[i], charTargets[c].tx[i], j);
+      pts.push([gx, charY(c)]);
+    }
+    pts.push([colX[i], baseY]);
+
+    // caminho suave (Catmull-Rom -> Bézier)
+    paths[i].setAttribute("d", smoothPath(pts));
+    paths[i].setAttribute("stroke", t.color);
+    paths[i].setAttribute("stroke-opacity", 0.82);
+  });
+
+  // rótulos das características e dos ramos (só para as visíveis)
+  for (let c = 0; c < N; c++) {
+    const y = charY(c);
+    if (y < -60 || y > VB_H + 60) continue;
+    const j = joinOf(c);
+    const char = characteristics[c];
+    const tgt = charTargets[c];
+
+    // título da característica (segue a faixa, à esquerda)
+    const titleOpacity = clamp(j * 1.1, 0.12, 1);
+    const g = el("g", { opacity: titleOpacity });
+    const t1 = el("text", { x: VB_W/2, y: y - bandH*0.30, "text-anchor":"middle",
+      class:"char-title", fill: char.theme });
+    t1.textContent = char.label;
+    g.appendChild(t1);
+    labelLayer.appendChild(g);
+
+    // rótulos SIM / NÃO / PARCIAL aparecem conforme agrupa
+    if (j > 0.25) {
+      tgt.order.forEach(k => {
+        const cx = tgt.centers[k];
+        const count = tgt.groups[k].length;
+        const gg = el("g", { opacity: (j - 0.25)/0.75 });
+        const lbl = el("text", { x: cx, y: y - 16, "text-anchor":"middle",
+          class:"branch-label", fill: branchColor[k] });
+        lbl.textContent = branchLabel[k];
+        const sub = el("text", { x: cx, y: y + 2, "text-anchor":"middle", class:"branch-sub" });
+        sub.textContent = count + (count>1 ? " tipos" : " tipo");
+        gg.appendChild(lbl); gg.appendChild(sub);
+        labelLayer.appendChild(gg);
+      });
+    }
+  }
+}
+
+// gera path suave a partir de pontos usando Catmull-Rom convertido em curvas de Bézier
+function smoothPath(points) {
+  if (points.length < 2) return "";
+  let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] || points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] || p2;
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function setHeights() {
+  // O cabeçalho dos tipos muda de altura conforme a largura da tela.
+  const typesHeadHeight = document.getElementById("typesHead").offsetHeight;
+  document.documentElement.style.setProperty("--types-head-height", `${typesHeadHeight}px`);
+
+  // espaço de scroll: cada característica ~ 80vh para rolagem confortável
+  stageWrap.style.height = (characteristics.length * 80 + 120) + "vh";
+}
+
+setHeights();
+render();
+window.addEventListener("scroll", render, { passive: true });
+window.addEventListener("resize", () => { setHeights(); render(); });
+</script>
+</body>
+</html>
