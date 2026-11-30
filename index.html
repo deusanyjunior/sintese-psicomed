@@ -140,6 +140,7 @@
   .stage {
     position: sticky; top: var(--types-head-height);
     height: calc(100vh - var(--types-head-height));
+    height: calc(100dvh - var(--types-head-height));
     overflow: hidden;
     background:
       linear-gradient(90deg, rgba(23,99,59,.025) 1px, transparent 1px),
@@ -147,30 +148,38 @@
       #fff;
     background-size: 52px 52px;
   }
-  svg { width: 100%; height: 100%; display: block; }
+  #flow {
+    width: 100%; height: 100%; display: block;
+    --char-font-size: 33px;
+    --char-stroke-width: 7px;
+    --branch-font-size: 25px;
+    --branch-stroke-width: 5px;
+    --sub-font-size: 16px;
+    --sub-stroke-width: 4px;
+  }
 
-  /* O contorno branco funciona como máscara e mantém os textos acima das linhas. */
+  /* O contorno branco separa os textos das linhas sem encobrir as letras. */
   .branch-label,
   .branch-sub,
   .char-title {
     paint-order: stroke fill;
-    stroke: rgba(255,255,255,.98);
+    stroke: rgba(255,255,255,.96);
     stroke-linejoin: round;
-    filter: drop-shadow(0 2px 1px rgba(17,45,30,.10));
+    filter: drop-shadow(0 1px 1px rgba(17,45,30,.12));
   }
   .branch-label {
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-    font-weight: 700; font-size: 25px; stroke-width: 11px;
-    letter-spacing: .09em;
+    font-weight: 700; font-size: var(--branch-font-size); stroke-width: var(--branch-stroke-width);
+    letter-spacing: .075em;
   }
   .branch-sub {
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-    font-size: 16px; font-weight: 600; fill: var(--muted); stroke-width: 9px;
-    letter-spacing: .01em;
+    font-size: var(--sub-font-size); font-weight: 600; fill: var(--muted);
+    stroke-width: var(--sub-stroke-width); letter-spacing: .01em;
   }
   .char-title {
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-    font-weight: 700; font-size: 33px; stroke-width: 17px;
+    font-weight: 700; font-size: var(--char-font-size); stroke-width: var(--char-stroke-width);
     letter-spacing: -.012em;
   }
 
@@ -249,8 +258,6 @@
     .type-head { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 5px; text-align: center; }
     .type-head .dot { width: 9px; height: 9px; margin-top: 0; }
     .type-head .desc { font-size: clamp(.59rem, 2.1vw, .76rem); line-height: 1.15; font-weight: 650; }
-    .branch-label { font-size: 22px; }
-    .char-title { font-size: 26px; }
     .student-list { grid-template-columns: 1fr; gap: 8px; }
     .credits h2 { text-align: left; }
   }
@@ -443,9 +450,15 @@ function targetXForChar(char) {
   return { tx, centers, order, groups };
 }
 let charTargets = [];
+let svgTypography = {
+  titleMaxWidth: 800,
+  charLineHeight: 40,
+  branchLabelOffset: 18,
+  branchSubOffset: 10
+};
 
-// Ajusta o viewBox à proporção real do palco. Isso mantém a mesma escala nos
-// eixos horizontal e vertical e impede que textos e formas fiquem achatados.
+// Ajusta o viewBox e converte tamanhos visuais (px da tela) em unidades SVG.
+// Assim as fontes e seus contornos mantêm proporções legíveis em qualquer tela.
 function updateSvgGeometry() {
   const bounds = svg.getBoundingClientRect();
   const aspect = bounds.width > 0 && bounds.height > 0
@@ -460,6 +473,73 @@ function updateSvgGeometry() {
     marginX + (VB_W - 2 * marginX) * i / (types.length - 1)
   );
   charTargets = characteristics.map(targetXForChar);
+
+  const scale = bounds.height > 0 ? bounds.height / VB_H : 1;
+  const toSvgUnits = value => value / scale;
+  const isMobile = bounds.width <= 760;
+
+  // Tamanhos finais desejados em pixels visuais, proporcionais à largura da tela.
+  const charPx = isMobile
+    ? clamp(bounds.width * 0.068, 23, 29)
+    : clamp(bounds.width * 0.026, 28, 36);
+  const branchPx = isMobile
+    ? clamp(bounds.width * 0.052, 18, 23)
+    : clamp(bounds.width * 0.020, 21, 27);
+  const subPx = isMobile
+    ? clamp(bounds.width * 0.036, 13, 16)
+    : clamp(bounds.width * 0.012, 14, 17);
+
+  svg.style.setProperty("--char-font-size", `${toSvgUnits(charPx)}px`);
+  svg.style.setProperty("--char-stroke-width", `${toSvgUnits(isMobile ? 3.2 : 4.5)}px`);
+  svg.style.setProperty("--branch-font-size", `${toSvgUnits(branchPx)}px`);
+  svg.style.setProperty("--branch-stroke-width", `${toSvgUnits(isMobile ? 2.8 : 3.8)}px`);
+  svg.style.setProperty("--sub-font-size", `${toSvgUnits(subPx)}px`);
+  svg.style.setProperty("--sub-stroke-width", `${toSvgUnits(isMobile ? 2.2 : 3)}px`);
+
+  svgTypography = {
+    titleMaxWidth: VB_W * (isMobile ? 0.90 : 0.82),
+    charLineHeight: toSvgUnits(charPx * 1.18),
+    branchLabelOffset: toSvgUnits(branchPx * 0.72),
+    branchSubOffset: toSvgUnits(subPx * 0.78)
+  };
+}
+
+// Divide títulos longos em linhas com base na largura realmente renderizada.
+function wrapSvgText(textNode, value, maxWidth, lineHeight) {
+  const words = value.trim().split(/\s+/);
+  const lines = [];
+  let line = "";
+  const measure = el("tspan", {});
+  textNode.appendChild(measure);
+
+  words.forEach(word => {
+    const candidate = line ? `${line} ${word}` : word;
+    measure.textContent = candidate;
+
+    if (line && measure.getComputedTextLength() > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  });
+
+  if (line) lines.push(line);
+  measure.remove();
+
+  const x = Number(textNode.getAttribute("x"));
+  const y = Number(textNode.getAttribute("y"));
+  const firstY = y - ((lines.length - 1) * lineHeight) / 2;
+  textNode.textContent = "";
+
+  lines.forEach((text, index) => {
+    const tspan = el("tspan", {
+      x,
+      y: firstY + index * lineHeight
+    });
+    tspan.textContent = text;
+    textNode.appendChild(tspan);
+  });
 }
 
 // =================== RENDER POR SCROLL ===================
@@ -475,7 +555,7 @@ const stageWrap = document.getElementById("stageWrap");
 function render() {
   const rect = stageWrap.getBoundingClientRect();
   const stageH = stageWrap.offsetHeight;
-  const vh = window.innerHeight;
+  const vh = window.visualViewport?.height || window.innerHeight;
   const scrollable = stageH - vh;
   const progress = clamp(-rect.top / scrollable, 0, 1); // 0..1 ao longo do palco
 
@@ -533,9 +613,9 @@ function render() {
     const g = el("g", { opacity: titleOpacity });
     const t1 = el("text", { x: VB_W/2, y: y - bandH*0.30, "text-anchor":"middle",
       class:"char-title", fill: char.theme });
-    t1.textContent = char.label;
     g.appendChild(t1);
     labelLayer.appendChild(g);
+    wrapSvgText(t1, char.label, svgTypography.titleMaxWidth, svgTypography.charLineHeight);
 
     // rótulos SIM / NÃO / PARCIAL aparecem conforme agrupa
     if (j > 0.25) {
@@ -543,10 +623,10 @@ function render() {
         const cx = tgt.centers[k];
         const count = tgt.groups[k].length;
         const gg = el("g", { opacity: (j - 0.25)/0.75 });
-        const lbl = el("text", { x: cx, y: y - 16, "text-anchor":"middle",
+        const lbl = el("text", { x: cx, y: y - svgTypography.branchLabelOffset, "text-anchor":"middle",
           class:"branch-label", fill: branchColor[k] });
         lbl.textContent = branchLabel[k];
-        const sub = el("text", { x: cx, y: y + 2, "text-anchor":"middle", class:"branch-sub" });
+        const sub = el("text", { x: cx, y: y + svgTypography.branchSubOffset, "text-anchor":"middle", class:"branch-sub" });
         sub.textContent = count + (count>1 ? " tipos" : " tipo");
         gg.appendChild(lbl); gg.appendChild(sub);
         labelLayer.appendChild(gg);
@@ -578,26 +658,26 @@ function setHeights() {
   const typesHeadHeight = document.getElementById("typesHead").offsetHeight;
   document.documentElement.style.setProperty("--types-head-height", `${typesHeadHeight}px`);
 
-  // espaço de scroll: cada característica ~ 80vh para rolagem confortável
-  stageWrap.style.height = (characteristics.length * 80 + 120) + "vh";
+  // espaço de scroll: cada característica ~ 80% da viewport dinâmica
+  const viewportUnit = CSS.supports("height", "100dvh") ? "dvh" : "vh";
+  stageWrap.style.height = `${characteristics.length * 80 + 120}${viewportUnit}`;
+}
+
+function refreshLayout() {
+  setHeights();
+  updateSvgGeometry();
+  render();
 }
 
 setHeights();
 updateSvgGeometry();
 render();
 window.addEventListener("scroll", render, { passive: true });
-window.addEventListener("resize", () => {
-  setHeights();
-  updateSvgGeometry();
-  render();
-});
+window.addEventListener("resize", refreshLayout);
+window.visualViewport?.addEventListener("resize", refreshLayout);
 
 if (document.fonts?.ready) {
-  document.fonts.ready.then(() => {
-    setHeights();
-    updateSvgGeometry();
-    render();
-  });
+  document.fonts.ready.then(refreshLayout);
 }
 </script>
 </body>
