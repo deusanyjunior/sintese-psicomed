@@ -78,15 +78,14 @@ Essa normalização preserva o sentido geral registrado na matriz e permite repr
 - Julia Barboza Alves de Carvalho
 - Julio Cesar Dias Silva
 - Laura Pinheiro Dourado Batista
-- Lorena Martins de Brito
 - Lucas Araujo Macadura
 - Lucas Ungaro Almeida
 - Marcone Alves Ferreira Junior
 - Mariana Moreira dos Reis
 - Paola Martinelli Barreto de Oliveira
-- Raiane Rodrigues Quaresma Bahia
 - Simone Bispo dos Santos
 - Thiago Henrique de Souza
+- Yves Morigaki Kashima
 
 ## Estrutura do projeto
 
