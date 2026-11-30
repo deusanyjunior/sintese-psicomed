@@ -175,11 +175,66 @@
   }
 
   footer {
-    text-align: center; color: var(--muted); font-size: .88rem;
-    padding: 56px 20px 64px; line-height: 1.7;
+    color: var(--muted); font-size: .94rem;
+    padding: 64px clamp(20px, 5vw, 72px) 54px; line-height: 1.55;
     background: #f1f6f3; border-top: 1px solid var(--line);
   }
-  footer strong { color: var(--institutional-dark); }
+  .footer-inner { width: min(1180px, 100%); margin: 0 auto; }
+  .footer-heading {
+    padding-bottom: 28px; text-align: center;
+    border-bottom: 1px solid #d6e2db;
+  }
+  .footer-heading strong {
+    display: block; color: var(--institutional-dark);
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-size: clamp(1.12rem, 2vw, 1.42rem); font-weight: 700;
+  }
+  .footer-heading span { display: block; margin-top: 5px; }
+  .credits { padding-top: 34px; }
+  .credits h2,
+  .credits h3 {
+    margin: 0; color: var(--institutional-dark);
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  .credits h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 700;
+    text-align: center;
+  }
+  .advisors-title {
+    margin-top: 34px !important; padding-top: 22px;
+    font-size: .92rem; font-weight: 700; letter-spacing: .06em;
+    text-align: center; text-transform: uppercase;
+    border-top: 1px solid #d6e2db;
+  }
+  .advisors {
+    display: flex; justify-content: center; align-items: center;
+    gap: 8px 12px; flex-wrap: wrap;
+    margin: 9px 0 0;
+    color: #50645b; font-size: .9rem; text-align: center;
+  }
+  .advisors .separator { color: #91a49a; }
+  .students-title {
+    padding-top: 28px; border-top: 1px solid #d6e2db;
+    font-size: 1rem; font-weight: 700; letter-spacing: .06em;
+    text-align: center; text-transform: uppercase;
+  }
+  .student-list {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 34px; margin: 22px 0 0; padding: 0;
+    list-style: none;
+  }
+  .student-list li {
+    color: #354b42; line-height: 1.38;
+    break-inside: avoid;
+  }
+  .footer-institution {
+    margin: 42px 0 0; padding-top: 24px; text-align: center;
+    border-top: 1px solid #d6e2db; font-size: .88rem;
+  }
+
+  @media (max-width: 900px) {
+    .student-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   @media (max-width: 760px) {
     .academic-hero { min-height: 88vh; padding-inline: 20px; }
@@ -196,6 +251,8 @@
     .type-head .desc { font-size: clamp(.59rem, 2.1vw, .76rem); line-height: 1.15; font-weight: 650; }
     .branch-label { font-size: 22px; }
     .char-title { font-size: 26px; }
+    .student-list { grid-template-columns: 1fr; gap: 8px; }
+    .credits h2 { text-align: left; }
   }
 </style>
 </head>
@@ -237,9 +294,54 @@
 </div>
 
 <footer>
-  <strong>Psicologia Médica, Saúde e Sociedade</strong><br/>
-  Trabalho de Campo: Concepções e Práticas de Saúde entre Distintas Pessoas.<br/>
-  Escola Paulista de Medicina · Universidade Federal de São Paulo
+  <div class="footer-inner">
+    <div class="footer-heading">
+      <strong>Psicologia Médica, Saúde e Sociedade</strong>
+      <span>Trabalho de Campo: Concepções e Práticas de Saúde entre Distintas Pessoas</span>
+    </div>
+
+    <section class="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Créditos</h2>
+
+      <h3 class="students-title">Alunos</h3>
+      <ul class="student-list">
+        <li>Adriana Nathalia da Silva</li>
+        <li>Ana Clara Anunciacao Pimentel</li>
+        <li>Antonio Deusany de Carvalho Junior</li>
+        <li>Beatriz Maia Casselli</li>
+        <li>Brendo Nonato dos Santos</li>
+        <li>Clara Cardoso Reis</li>
+        <li>Edison dos Reis</li>
+        <li>Enzo Moraes Fantini</li>
+        <li>Gabriel Clem Albuquerque Sasdelli</li>
+        <li>Gabriella Silva Araujo</li>
+        <li>Henrique Dias de Oliveira</li>
+        <li>Isabela Harumy Ito</li>
+        <li>Joao Pedro Pessin Bueno</li>
+        <li>Julia Barboza Alves de Carvalho</li>
+        <li>Julio Cesar Dias Silva</li>
+        <li>Laura Pinheiro Dourado Batista</li>
+        <li>Lorena Martins de Brito</li>
+        <li>Lucas Araujo Macadura</li>
+        <li>Lucas Ungaro Almeida</li>
+        <li>Marcone Alves Ferreira Junior</li>
+        <li>Mariana Moreira dos Reis</li>
+        <li>Paola Martinelli Barreto de Oliveira</li>
+        <li>Raiane Rodrigues Quaresma Bahia</li>
+        <li>Simone Bispo dos Santos</li>
+        <li>Thiago Henrique de Souza</li>
+      </ul>
+
+      <h3 class="advisors-title">Orientadores</h3>
+      <p class="advisors" aria-label="Orientadores">
+        <span>Denise Martin</span>
+        <span class="separator" aria-hidden="true">·</span>
+        <span>Fabio Augusto do Prado Marmirolli</span>
+      </p>
+    </section>
+
+    <p class="footer-institution">Escola Paulista de Medicina · Universidade Federal de São Paulo</p>
+  </div>
 </footer>
 
 <script>

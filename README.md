@@ -53,6 +53,41 @@ Os dados foram estruturados a partir da planilha local `Síntese dos grupos - Ps
 
 Essa normalização preserva o sentido geral registrado na matriz e permite representar as respostas de maneira consistente no diagrama.
 
+## Equipe
+
+### Orientadores
+
+- Denise Martin
+- Fabio Augusto do Prado Marmirolli
+
+### Alunos
+
+- Adriana Nathalia da Silva
+- Ana Clara Anunciacao Pimentel
+- Antonio Deusany de Carvalho Junior
+- Beatriz Maia Casselli
+- Brendo Nonato dos Santos
+- Clara Cardoso Reis
+- Edison dos Reis
+- Enzo Moraes Fantini
+- Gabriel Clem Albuquerque Sasdelli
+- Gabriella Silva Araujo
+- Henrique Dias de Oliveira
+- Isabela Harumy Ito
+- Joao Pedro Pessin Bueno
+- Julia Barboza Alves de Carvalho
+- Julio Cesar Dias Silva
+- Laura Pinheiro Dourado Batista
+- Lorena Martins de Brito
+- Lucas Araujo Macadura
+- Lucas Ungaro Almeida
+- Marcone Alves Ferreira Junior
+- Mariana Moreira dos Reis
+- Paola Martinelli Barreto de Oliveira
+- Raiane Rodrigues Quaresma Bahia
+- Simone Bispo dos Santos
+- Thiago Henrique de Souza
+
 ## Estrutura do projeto
 
 - `index.html`: página acadêmica e visualização interativa em SVG e JavaScript.
